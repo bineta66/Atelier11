@@ -48,16 +48,19 @@ def depenses_par_categorie():
         print("Zéro dépense enregistrée.")
     else:
         categories = {}
-
         for depense in liste_depenses:
             Total = depense["categorie"]
-            if Total in categories:
-                categories[Total] = categories[Total] + depense["montant"]
-            else:
-                categories[Total] = depense["montant"]
 
-        for cat in categories:
-            print(Total, ":", categories[Total])
+            if Total in categories:
+                categories[Total].append(depense["montant"])
+            else:
+                categories[Total] = [depense["montant"]]
+
+        # print("Affichage dépense par catégorie :")
+        # for cat in categories:
+            print("-catégorie", Total)
+            for montant in categories[Total]:
+                print("-dépense", montant, "fcfa")
 
 
 def menu():
